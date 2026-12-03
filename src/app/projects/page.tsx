@@ -83,7 +83,7 @@ export default function AllProjectsPage() {
                 All Projects & <span className="text-brand-teal">Architectures</span>
               </h1>
               <p className="text-brand-muted text-xs sm:text-sm max-w-xl mt-2 leading-relaxed">
-                Explore the complete inventory of 18 live client applications, enterprise n8n/Power Automate workflows, Excel Power Query engines, and Behance design systems.
+                Explore the complete inventory of {projectsData.length} live client applications, enterprise n8n/Power Automate workflows, Excel Power Query engines, and Behance design systems.
               </p>
             </div>
 

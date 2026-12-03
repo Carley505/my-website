@@ -39,6 +39,17 @@ export const projectsData: Project[] = [
     badge: 'Full-Stack AI Project',
   },
   {
+    id: 'akwasuccess',
+    title: 'Akwasuccess',
+    subtitle: 'Learn, Build, Understand & Grow • EdTech Storefront & Consulting',
+    description: 'Full-stack EdTech storefront and consulting platform built with Next.js App Router. Features beginner-friendly eBooks with free sample PDF downloads, shopping cart with instant digital delivery, Paystack USD card checkout, consulting booking integration, and custom light/dark theming.',
+    category: 'fullstack',
+    featured: true,
+    techStack: ['Next.js', 'React', 'Paystack API', 'Cloudflare Turnstile', 'Digital Storefront'],
+    liveUrl: 'https://www.akwasuccess.com/',
+    badge: 'Latest Live Build',
+  },
+  {
     id: 'inaya-zanzibar',
     title: 'Inaya Zanzibar',
     subtitle: 'African Essentials • Custom Shopify Theme (Shopify Liquid)',
