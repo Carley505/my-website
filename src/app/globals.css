@@ -52,14 +52,14 @@ html[data-theme="clean-slate-light"] {
   --bg-primary: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-card: #F1F5F9;
-  --border-color: rgba(0, 0, 0, 0.08);
-  --accent-teal: #0D9488;
-  --accent-violet: #6366F1;
-  --accent-amber: #D97706;
+  --border-color: rgba(15, 23, 42, 0.12);
+  --accent-teal: #0F766E;
+  --accent-violet: #4F46E5;
+  --accent-amber: #B45309;
   --text-main: #0F172A;
-  --text-muted: #64748B;
-  --glow-teal: rgba(13, 148, 136, 0.1);
-  --glow-violet: rgba(99, 102, 241, 0.08);
+  --text-muted: #475569;
+  --glow-teal: rgba(15, 118, 110, 0.12);
+  --glow-violet: rgba(79, 70, 229, 0.08);
   color-scheme: light;
 }
 

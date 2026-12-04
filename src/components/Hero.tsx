@@ -34,14 +34,14 @@ export const Hero: React.FC = () => {
 
             {/* Main Name */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-brand-text tracking-tight leading-tight sm:leading-none mb-3 sm:mb-4">
-              Callistus <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-teal-300 to-brand-violet">Ngeywa</span>
+              Callistus <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-violet">Ngeywa</span>
             </h1>
 
             {/* Professional Umbrella Title */}
             <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
-              <h2 className="text-lg sm:text-2xl font-heading font-semibold text-brand-text">
+              <p className="text-lg sm:text-2xl font-heading font-semibold text-brand-text">
                 {profileData.heroTitle}
-              </h2>
+              </p>
             </div>
 
             {/* Subtitle Stack Badges */}
@@ -53,7 +53,7 @@ export const Hero: React.FC = () => {
                 <Database className="w-3.5 h-3.5 text-brand-violet flex-shrink-0" /> Power Query &amp; Data Pipelines
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-brand-surface border border-brand-border text-[11px] sm:text-xs font-mono text-brand-muted">
-                <Code className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" /> Next.js &amp; Full-Stack
+                <Code className="w-3.5 h-3.5 text-brand-amber flex-shrink-0" /> Next.js &amp; Full-Stack
               </span>
             </div>
 
@@ -83,7 +83,7 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href="assets/Callistus_Ngeywa_Resume.pdf"
+                href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/assets/Callistus_Ngeywa_Resume.pdf`}
                 download
                 className="flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-brand-muted hover:text-brand-text hover:bg-brand-surface rounded-xl transition-all w-full sm:w-auto active:scale-[0.98]"
               >

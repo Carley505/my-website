@@ -26,7 +26,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             <span
               className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${
                 project.isConcept
-                  ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                  ? 'bg-brand-amber/10 text-brand-amber border-brand-amber/30'
                   : 'bg-brand-violet/10 text-brand-violet border-brand-violet/30'
               }`}
             >
@@ -37,8 +37,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
         {/* Concept Warning Notice */}
         {project.isConcept && (
-          <div className="mb-3 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center gap-2 text-xs font-mono text-amber-300">
-            <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 text-amber-400" />
+          <div className="mb-3 px-3 py-1.5 rounded-lg bg-brand-amber/10 border border-brand-amber/30 flex items-center gap-2 text-xs font-mono text-brand-amber">
+            <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 text-brand-amber" />
             <span>Concept / UI Demo Prototype</span>
           </div>
         )}

@@ -2,12 +2,12 @@ import React from 'react';
 
 export const NodeGraphVisual: React.FC = () => {
   const nodes = [
-    { id: 1, x: 60, y: 70, label: 'Harvest / Webhooks', color: '#22D3B8' },
-    { id: 2, x: 200, y: 50, label: 'n8n Engine', color: '#7C6CF6' },
-    { id: 3, x: 200, y: 150, label: 'Power Query (M)', color: '#22D3B8' },
-    { id: 4, x: 340, y: 100, label: 'OpenAI Agents', color: '#7C6CF6' },
-    { id: 5, x: 460, y: 50, label: 'SharePoint / Teams', color: '#3B82F6' },
-    { id: 6, x: 460, y: 160, label: 'Next.js App', color: '#22D3B8' },
+    { id: 1, x: 60, y: 70, label: 'Harvest / Webhooks', color: 'var(--accent-teal)' },
+    { id: 2, x: 200, y: 50, label: 'n8n Engine', color: 'var(--accent-violet)' },
+    { id: 3, x: 200, y: 150, label: 'Power Query (M)', color: 'var(--accent-teal)' },
+    { id: 4, x: 340, y: 100, label: 'OpenAI Agents', color: 'var(--accent-violet)' },
+    { id: 5, x: 460, y: 50, label: 'SharePoint / Teams', color: 'var(--accent-amber)' },
+    { id: 6, x: 460, y: 160, label: 'Next.js App', color: 'var(--accent-teal)' },
   ];
 
   const connections = [
@@ -41,7 +41,8 @@ export const NodeGraphVisual: React.FC = () => {
                 y1={source.y}
                 x2={target.x}
                 y2={target.y}
-                stroke="rgba(255, 255, 255, 0.1)"
+                stroke="var(--text-muted)"
+                strokeOpacity="0.25"
                 strokeWidth="2"
               />
               <line
@@ -69,15 +70,15 @@ export const NodeGraphVisual: React.FC = () => {
               cy={node.y}
               r="21"
               fill={node.color}
-              fillOpacity="0.09"
+              fillOpacity="0.1"
               stroke={node.color}
-              strokeOpacity="0.32"
+              strokeOpacity="0.35"
             />
             <circle
               cx={node.x}
               cy={node.y}
               r="8"
-              fill="#0B0E14"
+              fill="var(--bg-primary)"
               stroke={node.color}
               strokeWidth="2.5"
             />

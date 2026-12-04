@@ -48,8 +48,8 @@ export const themeOptions: ThemeOption[] = [
     name: 'Clean Slate Light',
     category: 'Minimal Light Mode',
     bgHex: '#F8FAFC',
-    accentTeal: '#0D9488',
-    accentViolet: '#6366F1',
+    accentTeal: '#0F766E',
+    accentViolet: '#4F46E5',
     icon: Sun,
   },
 ];
@@ -60,17 +60,28 @@ export const ThemeToggle: React.FC<{ isMobile?: boolean }> = ({ isMobile = false
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('portfolio-theme') as ThemeId | null;
-    if (savedTheme && themeOptions.some((t) => t.id === savedTheme)) {
-      setCurrentTheme(savedTheme);
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    } else {
-      document.documentElement.setAttribute('data-theme', 'cyber-midnight');
-    }
+    const nextTheme =
+      savedTheme && themeOptions.some((t) => t.id === savedTheme) ? savedTheme : 'cyber-midnight';
+    setCurrentTheme(nextTheme);
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    document.documentElement.classList.toggle('dark', nextTheme !== 'clean-slate-light');
   }, []);
+
+  useEffect(() => {
+    if (!isOpen || isMobile) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, isMobile]);
 
   const handleSelectTheme = (themeId: ThemeId) => {
     setCurrentTheme(themeId);
     document.documentElement.setAttribute('data-theme', themeId);
+    document.documentElement.classList.toggle('dark', themeId !== 'clean-slate-light');
     localStorage.setItem('portfolio-theme', themeId);
     setIsOpen(false);
   };
@@ -90,11 +101,11 @@ export const ThemeToggle: React.FC<{ isMobile?: boolean }> = ({ isMobile = false
           <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-1">
               <span
-                className="w-2.5 h-2.5 rounded-full border border-black/20"
+                className="w-2.5 h-2.5 rounded-full border border-brand-border"
                 style={{ backgroundColor: activeThemeObj.accentTeal }}
               />
               <span
-                className="w-2.5 h-2.5 rounded-full border border-black/20"
+                className="w-2.5 h-2.5 rounded-full border border-brand-border"
                 style={{ backgroundColor: activeThemeObj.accentViolet }}
               />
             </div>
@@ -156,11 +167,11 @@ export const ThemeToggle: React.FC<{ isMobile?: boolean }> = ({ isMobile = false
                     <div className="flex items-center gap-2 flex-shrink-0 ml-2">
                       <div className="flex items-center gap-1">
                         <span
-                          className="w-2.5 h-2.5 rounded-full border border-black/20"
+                          className="w-2.5 h-2.5 rounded-full border border-brand-border"
                           style={{ backgroundColor: theme.accentTeal }}
                         />
                         <span
-                          className="w-2.5 h-2.5 rounded-full border border-black/20"
+                          className="w-2.5 h-2.5 rounded-full border border-brand-border"
                           style={{ backgroundColor: theme.accentViolet }}
                         />
                       </div>
@@ -192,11 +203,11 @@ export const ThemeToggle: React.FC<{ isMobile?: boolean }> = ({ isMobile = false
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1">
             <span
-              className="w-2.5 h-2.5 rounded-full border border-black/20"
+              className="w-2.5 h-2.5 rounded-full border border-brand-border"
               style={{ backgroundColor: activeThemeObj.accentTeal }}
             />
             <span
-              className="w-2.5 h-2.5 rounded-full border border-black/20"
+              className="w-2.5 h-2.5 rounded-full border border-brand-border"
               style={{ backgroundColor: activeThemeObj.accentViolet }}
             />
           </div>
@@ -250,11 +261,11 @@ export const ThemeToggle: React.FC<{ isMobile?: boolean }> = ({ isMobile = false
                     <div className="flex items-center gap-2 flex-shrink-0 ml-2">
                       <div className="flex items-center gap-1">
                         <span
-                          className="w-2.5 h-2.5 rounded-full"
+                          className="w-2.5 h-2.5 rounded-full border border-brand-border"
                           style={{ backgroundColor: theme.accentTeal }}
                         />
                         <span
-                          className="w-2.5 h-2.5 rounded-full"
+                          className="w-2.5 h-2.5 rounded-full border border-brand-border"
                           style={{ backgroundColor: theme.accentViolet }}
                         />
                       </div>

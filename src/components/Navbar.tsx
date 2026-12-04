@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Menu, X, MessageSquare, Terminal, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { profileData } from '@/data/profile';
 import { ThemeToggle } from './ThemeToggle';
@@ -40,11 +41,11 @@ export const Navbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'About', href: '/#about' },
+    { name: 'Skills', href: '/#skills' },
+    { name: 'Projects', href: '/#projects' },
+    { name: 'Services', href: '/#services' },
+    { name: 'Contact', href: '/#contact' },
   ];
 
   const whatsappUrl = `https://wa.me/${profileData.phoneRaw}?text=${encodeURIComponent(profileData.whatsappMessages.hero)}`;
@@ -60,7 +61,7 @@ export const Navbar: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-surface border border-brand-teal/30 flex items-center justify-center text-brand-teal group-hover:border-brand-teal transition-colors shadow-lg">
               <Terminal className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
@@ -73,18 +74,21 @@ export const Navbar: React.FC = () => {
                 <span>AI &amp; Automation</span>
               </div>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-brand-surface/80 border border-brand-border rounded-full px-4 py-1.5">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-1 bg-brand-surface/85 border border-brand-border rounded-full px-4 py-1.5"
+          >
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
-                className="px-4 py-1.5 text-sm font-medium text-brand-muted hover:text-brand-text hover:bg-white/5 rounded-full transition-colors"
+                className="px-4 py-1.5 text-sm font-medium text-brand-muted hover:text-brand-text hover:bg-brand-bg/60 rounded-full transition-colors"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -135,6 +139,7 @@ export const Navbar: React.FC = () => {
 
         {/* Right Drawer Panel */}
         <aside
+          aria-label="Mobile navigation"
           className={`fixed top-0 right-0 bottom-0 w-[82vw] max-w-sm bg-brand-surface border-l border-brand-border h-full shadow-2xl flex flex-col justify-between p-6 overflow-y-auto transition-transform duration-300 ease-out ${
             mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
@@ -165,9 +170,9 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* Mobile Navigation Links */}
-            <nav className="flex flex-col gap-1.5">
+            <nav aria-label="Mobile section links" className="flex flex-col gap-1.5">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
@@ -175,7 +180,7 @@ export const Navbar: React.FC = () => {
                 >
                   <span>{link.name}</span>
                   <ChevronRight className="w-4 h-4 text-brand-muted group-hover:text-brand-teal group-hover:translate-x-1 transition-all" />
-                </a>
+                </Link>
               ))}
             </nav>
           </div>

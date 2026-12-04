@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { profileData } from '@/data/profile';
 import { Terminal, Github, Linkedin, ArrowUp } from 'lucide-react';
 
@@ -8,28 +9,28 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-brand-border/60">
           {/* Brand Info */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-surface border border-brand-teal/30 flex items-center justify-center text-brand-teal">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl bg-brand-surface border border-brand-teal/30 flex items-center justify-center text-brand-teal group-hover:border-brand-teal transition-colors">
               <Terminal className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-heading font-bold text-base text-brand-text">
+              <div className="font-heading font-bold text-base text-brand-text group-hover:text-brand-teal transition-colors">
                 {profileData.name}
               </div>
               <div className="text-xs font-mono text-brand-muted">
                 {profileData.heroTitle} • Nairobi, Kenya
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* Nav Links */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-brand-muted">
-            <a href="#about" className="hover:text-brand-teal transition-colors">About</a>
-            <a href="#skills" className="hover:text-brand-teal transition-colors">Skills</a>
-            <a href="#projects" className="hover:text-brand-teal transition-colors">Projects</a>
-            <a href="#services" className="hover:text-brand-teal transition-colors">Services</a>
-            <a href="#contact" className="hover:text-brand-teal transition-colors">Contact</a>
-          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-brand-muted">
+            <Link href="/#about" className="hover:text-brand-teal transition-colors">About</Link>
+            <Link href="/#skills" className="hover:text-brand-teal transition-colors">Skills</Link>
+            <Link href="/#projects" className="hover:text-brand-teal transition-colors">Projects</Link>
+            <Link href="/#services" className="hover:text-brand-teal transition-colors">Services</Link>
+            <Link href="/#contact" className="hover:text-brand-teal transition-colors">Contact</Link>
+          </nav>
 
           {/* Back to top */}
           <a

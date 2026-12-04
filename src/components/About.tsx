@@ -96,7 +96,7 @@ export const About: React.FC = () => {
 
                 {/* Location */}
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-bg text-blue-400 mt-0.5 flex-shrink-0">
+                  <div className="p-2 rounded-lg bg-brand-bg text-brand-amber mt-0.5 flex-shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>

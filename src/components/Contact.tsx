@@ -74,7 +74,7 @@ export const Contact: React.FC = () => {
 
               {/* Location */}
               <div className="flex items-center gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border">
-                <div className="p-3 rounded-lg bg-blue-500/10 text-blue-400">
+                <div className="p-3 rounded-lg bg-brand-amber/10 text-brand-amber">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
