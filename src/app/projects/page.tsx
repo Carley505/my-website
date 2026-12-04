@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { projectsData } from '@/data/projects';
 import { ProjectCategory } from '@/types';
@@ -47,10 +46,12 @@ export default function AllProjectsPage() {
         ? project.isTopPick
         : project.category === activeCategory;
 
+    const query = searchQuery.toLowerCase();
     const matchesSearch =
-      project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.techStack.some((tech) => tech.toLowerCase().includes(searchQuery.toLowerCase()));
+      !query ||
+      project.title.toLowerCase().includes(query) ||
+      project.description.toLowerCase().includes(query) ||
+      project.techStack.some((tech) => tech.toLowerCase().includes(query));
 
     return matchesCategory && matchesSearch;
   });
@@ -77,10 +78,10 @@ export default function AllProjectsPage() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-teal/10 text-brand-teal text-xs font-mono mb-3">
                 <Layers className="w-3.5 h-3.5" />
-                <span>// FULL CATALOG</span>
+                <span>{'// FULL CATALOG'}</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-heading font-extrabold text-brand-text leading-tight">
-                All Projects & <span className="text-brand-teal">Architectures</span>
+                All Projects &amp; <span className="text-brand-teal">Architectures</span>
               </h1>
               <p className="text-brand-muted text-xs sm:text-sm max-w-xl mt-2 leading-relaxed">
                 Explore the complete inventory of {projectsData.length} live client applications, enterprise n8n/Power Automate workflows, Excel Power Query engines, and Behance design systems.
@@ -109,22 +110,15 @@ export default function AllProjectsPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveCategory(tab.id)}
-                    className={`relative px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
+                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors flex items-center gap-2 ${
                       isActive
-                        ? 'text-brand-bg font-semibold shadow-lg'
+                        ? 'bg-brand-teal text-brand-bg font-semibold shadow-lg'
                         : 'text-brand-muted hover:text-brand-text hover:bg-brand-surface'
                     }`}
                   >
-                    {isActive && (
-                      <motion.div
-                        layoutId="allProjectsActiveTab"
-                        className="absolute inset-0 bg-brand-teal rounded-xl"
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative z-10">{tab.label}</span>
+                    <span>{tab.label}</span>
                     <span
-                      className={`relative z-10 text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                         isActive ? 'bg-brand-bg/20 text-brand-bg' : 'bg-brand-bg text-brand-muted'
                       }`}
                     >
@@ -138,22 +132,13 @@ export default function AllProjectsPage() {
 
           {/* Results Grid */}
           {filteredProjects.length > 0 ? (
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project) => (
-                  <motion.div
-                    key={project.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredProjects.map((project) => (
+                <div key={project.id} className="animate-fade-in-up">
+                  <ProjectCard project={project} />
+                </div>
+              ))}
+            </div>
           ) : (
             <div className="text-center py-20 bg-brand-surface/30 rounded-2xl border border-brand-border">
               <Sparkles className="w-8 h-8 text-brand-muted mx-auto mb-3 opacity-50" />
@@ -166,9 +151,9 @@ export default function AllProjectsPage() {
                   setSearchQuery('');
                   setActiveCategory('all');
                 }}
-                className="px-4 py-2 rounded-xl bg-brand-teal text-brand-bg text-xs font-semibold hover:bg-brand-teal/90 transition-all"
+                className="px-4 py-2 rounded-xl bg-brand-teal text-brand-bg text-xs font-semibold hover:bg-brand-teal/90 transition-colors"
               >
-                Clear Search & Filters
+                Clear Search &amp; Filters
               </button>
             </div>
           )}

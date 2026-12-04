@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { profileData } from '@/data/profile';
-import { MessageSquare, Mail, MapPin, Github, Linkedin, ExternalLink, Send, ArrowUpRight } from 'lucide-react';
+import { MessageSquare, Mail, MapPin, Github, Linkedin, Send, ArrowUpRight } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   const [selectedTopic, setSelectedTopic] = useState('Automation & AI Pipeline');
@@ -21,19 +20,13 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-brand-surface/40 border-t border-brand-border/60 relative">
+    <section id="contact" className="section-cv py-20 md:py-28 bg-brand-surface/40 border-t border-brand-border/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column Information */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-teal/10 text-brand-teal text-xs font-mono mb-3">
-              <span>// GET IN TOUCH</span>
+              <span>{'// GET IN TOUCH'}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-heading font-extrabold text-brand-text mb-6 leading-tight">
               Let&apos;s Build Something <span className="text-brand-teal">Smarter Together</span>
@@ -48,9 +41,9 @@ export const Contact: React.FC = () => {
                 href={getWhatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-teal transition-all group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-teal transition-colors group"
               >
-                <div className="p-3 rounded-lg bg-brand-teal/10 text-brand-teal group-hover:scale-110 transition-transform">
+                <div className="p-3 rounded-lg bg-brand-teal/10 text-brand-teal group-hover:scale-105 transition-transform">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div>
@@ -65,9 +58,9 @@ export const Contact: React.FC = () => {
               {/* Email */}
               <a
                 href={`mailto:${profileData.email}`}
-                className="flex items-center gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-teal transition-all group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-teal transition-colors group"
               >
-                <div className="p-3 rounded-lg bg-brand-violet/10 text-brand-violet group-hover:scale-110 transition-transform">
+                <div className="p-3 rounded-lg bg-brand-violet/10 text-brand-violet group-hover:scale-105 transition-transform">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -97,7 +90,7 @@ export const Contact: React.FC = () => {
                 href={profileData.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-teal transition-all"
+                className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-teal transition-colors"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-5 h-5" />
@@ -106,7 +99,7 @@ export const Contact: React.FC = () => {
                 href={profileData.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-teal transition-all"
+                className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-teal transition-colors"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-5 h-5" />
@@ -115,22 +108,16 @@ export const Contact: React.FC = () => {
                 href={profileData.behance}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-violet transition-all font-mono text-xs font-bold"
+                className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-violet transition-colors font-mono text-xs font-bold"
                 aria-label="Behance Profile"
               >
                 Bē
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column Interactive WhatsApp Pre-fill Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <div className="p-6 sm:p-8 rounded-2xl bg-brand-surface border border-brand-border shadow-2xl relative">
               <h3 className="text-2xl font-heading font-bold text-brand-text mb-2">
                 Start a Conversation
@@ -149,7 +136,7 @@ export const Contact: React.FC = () => {
                       <button
                         key={topic}
                         onClick={() => setSelectedTopic(topic)}
-                        className={`p-3 rounded-xl text-xs font-medium text-left transition-all border ${
+                        className={`p-3 rounded-xl text-xs font-medium text-left transition-colors border ${
                           isSelected
                             ? 'bg-brand-teal/15 border-brand-teal text-brand-teal font-semibold'
                             : 'bg-brand-bg/60 border-brand-border/60 text-brand-muted hover:text-brand-text'
@@ -175,13 +162,13 @@ export const Contact: React.FC = () => {
                 href={getWhatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl bg-brand-teal hover:bg-brand-teal/90 text-brand-bg font-bold text-sm transition-all shadow-lg shadow-brand-teal/20"
+                className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl bg-brand-teal hover:bg-brand-teal/90 text-brand-bg font-bold text-sm transition-colors shadow-lg shadow-brand-teal/20"
               >
                 <Send className="w-4 h-4" />
                 <span>Launch WhatsApp Chat</span>
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

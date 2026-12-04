@@ -13,6 +13,9 @@ const basePath = repo ? `/${repo}` : (process.env.NEXT_PUBLIC_BASE_PATH || '');
 const nextConfig = {
   output: 'export',
   basePath: basePath || undefined,
+  experimental: {
+    optimizePackageImports: ['lucide-react'],
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

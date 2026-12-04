@@ -1,7 +1,4 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { MessageSquare, ArrowDown, Download, Sparkles, Code, Cpu, Database } from 'lucide-react';
 import { profileData } from '@/data/profile';
 import { NodeGraphVisual } from './NodeGraphVisual';
@@ -11,19 +8,19 @@ export const Hero: React.FC = () => {
 
   return (
     <section className="relative pt-24 sm:pt-36 pb-14 sm:pb-24 overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[200px] sm:h-[350px] bg-brand-teal/10 blur-[90px] sm:blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-4 sm:right-10 w-[200px] sm:w-[400px] h-[150px] sm:h-[300px] bg-brand-violet/10 blur-[80px] sm:blur-[100px] rounded-full pointer-events-none" />
+      {/* Lightweight Radial Background Glows (no costly GPU Gaussian blur filter) */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[540px] sm:w-[820px] h-[340px] sm:h-[460px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 35%, rgba(34, 211, 184, 0.12) 0%, rgba(124, 108, 246, 0.08) 45%, transparent 75%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column Text & CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 flex flex-col items-start"
-          >
+          <div className="lg:col-span-7 flex flex-col items-start">
             {/* Live Availability Badge */}
             <div className="inline-flex items-start sm:items-center gap-2 px-3 py-1.5 rounded-xl sm:rounded-full bg-brand-surface border border-brand-teal/30 text-[10.5px] sm:text-xs font-mono text-brand-teal mb-4 sm:mb-6 shadow-lg shadow-brand-teal/5 max-w-full">
               <span className="relative flex h-2 w-2 flex-shrink-0 mt-1 sm:mt-0">
@@ -50,13 +47,13 @@ export const Hero: React.FC = () => {
             {/* Subtitle Stack Badges */}
             <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
               <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-brand-surface border border-brand-border text-[11px] sm:text-xs font-mono text-brand-muted">
-                <Cpu className="w-3.5 h-3.5 text-brand-teal flex-shrink-0" /> n8n & Power Automate
+                <Cpu className="w-3.5 h-3.5 text-brand-teal flex-shrink-0" /> n8n &amp; Power Automate
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-brand-surface border border-brand-border text-[11px] sm:text-xs font-mono text-brand-muted">
-                <Database className="w-3.5 h-3.5 text-brand-violet flex-shrink-0" /> Power Query & Data Pipelines
+                <Database className="w-3.5 h-3.5 text-brand-violet flex-shrink-0" /> Power Query &amp; Data Pipelines
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-brand-surface border border-brand-border text-[11px] sm:text-xs font-mono text-brand-muted">
-                <Code className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" /> Next.js & Full-Stack
+                <Code className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" /> Next.js &amp; Full-Stack
               </span>
             </div>
 
@@ -94,16 +91,11 @@ export const Hero: React.FC = () => {
                 <span>Download CV</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column Node Graph Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-5 relative mt-4 lg:mt-0"
-          >
-            <div className="relative rounded-2xl bg-brand-surface/40 border border-brand-border backdrop-blur-sm p-3 sm:p-4 shadow-2xl overflow-hidden">
+          <div className="lg:col-span-5 relative mt-4 lg:mt-0">
+            <div className="relative rounded-2xl bg-brand-surface/70 border border-brand-border p-3 sm:p-4 shadow-2xl overflow-hidden">
               <div className="flex items-center justify-between px-2 sm:px-3 py-2 border-b border-brand-border/60 mb-2">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
@@ -115,7 +107,7 @@ export const Hero: React.FC = () => {
               </div>
               <NodeGraphVisual />
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 

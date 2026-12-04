@@ -1,16 +1,10 @@
-'use client';
-
 import React from 'react';
 import { profileData } from '@/data/profile';
 import { Terminal, Github, Linkedin, ArrowUp } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-brand-bg border-t border-brand-border py-12">
+    <footer className="section-cv bg-brand-bg border-t border-brand-border py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-brand-border/60">
           {/* Brand Info */}
@@ -38,13 +32,13 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Back to top */}
-          <button
-            onClick={scrollToTop}
+          <a
+            href="#"
             className="flex items-center gap-2 text-xs font-mono text-brand-muted hover:text-brand-teal p-2 rounded-xl bg-brand-surface border border-brand-border transition-colors"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         {/* Bottom Bar */}

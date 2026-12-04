@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Project } from '@/types';
 import { ExternalLink, Github, Sparkles, AlertTriangle, Layers } from 'lucide-react';
@@ -79,7 +77,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-teal text-brand-bg text-xs font-semibold hover:bg-brand-teal/90 transition-all shadow-md"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-teal text-brand-bg text-xs font-semibold hover:bg-brand-teal/90 transition-colors shadow-md"
           >
             <span>Live Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -91,7 +89,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-brand-text text-xs font-medium hover:border-brand-teal hover:text-brand-teal transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-brand-text text-xs font-medium hover:border-brand-teal hover:text-brand-teal transition-colors"
           >
             <Github className="w-3.5 h-3.5" />
             <span>GitHub</span>
@@ -103,7 +101,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             href={project.behanceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-violet/20 border border-brand-violet/40 text-brand-violet text-xs font-medium hover:bg-brand-violet hover:text-white transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-violet/20 border border-brand-violet/40 text-brand-violet text-xs font-medium hover:bg-brand-violet hover:text-white transition-colors"
           >
             <Layers className="w-3.5 h-3.5" />
             <span>Behance</span>

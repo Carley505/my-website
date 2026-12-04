@@ -1,18 +1,15 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { profileData } from '@/data/profile';
 import { GraduationCap, Award, MapPin, Briefcase, Github, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-14 sm:py-20 md:py-28 relative">
+    <section id="about" className="section-cv py-14 sm:py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-teal/10 text-brand-teal text-xs font-mono mb-3">
-            <span>// ABOUT & BACKGROUND</span>
+            <span>{'// ABOUT & BACKGROUND'}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-brand-text leading-tight">
             Bridging Business Operations with <span className="text-brand-teal">Intelligent Automation</span>
@@ -21,15 +18,9 @@ export const About: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           {/* Left Column Narrative */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 text-brand-muted leading-relaxed"
-          >
+          <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 text-brand-muted leading-relaxed">
             <p className="text-sm sm:text-base lg:text-lg">
-              I am a Nairobi-based <strong className="text-brand-text font-semibold">AI & Data Automation Engineer</strong> with a strong foundation in Computer Science & IT. My expertise lies in designing end-to-end automated pipelines, integrating AI models into existing software stacks, and transforming raw business data into actionable reporting engines.
+              I am a Nairobi-based <strong className="text-brand-text font-semibold">AI &amp; Data Automation Engineer</strong> with a strong foundation in Computer Science &amp; IT. My expertise lies in designing end-to-end automated pipelines, integrating AI models into existing software stacks, and transforming raw business data into actionable reporting engines.
             </p>
 
             <p className="text-sm sm:text-base">
@@ -51,26 +42,18 @@ export const About: React.FC = () => {
 
               <div className="p-4 rounded-xl bg-brand-surface border border-brand-border">
                 <div className="text-brand-violet font-heading font-semibold text-sm sm:text-base mb-1 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 flex-shrink-0" /> Data & AI Analytics
+                  <ShieldCheck className="w-4 h-4 flex-shrink-0" /> Data &amp; AI Analytics
                 </div>
                 <p className="text-xs text-brand-muted">Power Query M code, Harvest data ingestion, OpenAI Agents, Chroma DB vector search, and SQL.</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column Quick Facts Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div className="p-5 sm:p-8 rounded-2xl bg-brand-surface border border-brand-border shadow-2xl relative">
-              <div className="absolute top-0 right-0 transform translate-x-2 -translate-y-2 w-20 h-20 bg-brand-teal/10 blur-xl rounded-full pointer-events-none" />
-
               <h3 className="text-lg sm:text-xl font-heading font-bold text-brand-text mb-5 flex items-center gap-2">
-                <span>Quick Facts & Credentials</span>
+                <span>Quick Facts &amp; Credentials</span>
               </h3>
 
               <div className="space-y-4 sm:space-y-5 text-xs sm:text-sm">
@@ -118,7 +101,7 @@ export const About: React.FC = () => {
                   </div>
                   <div>
                     <div className="font-semibold text-brand-text">Based in {profileData.location}</div>
-                    <div className="text-xs text-brand-muted">Open to global remote roles & consulting</div>
+                    <div className="text-xs text-brand-muted">Open to global remote roles &amp; consulting</div>
                   </div>
                 </div>
               </div>
@@ -147,7 +130,7 @@ export const About: React.FC = () => {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

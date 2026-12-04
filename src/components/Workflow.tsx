@@ -1,7 +1,4 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Search, Code2, Workflow as WorkflowIcon, Rocket } from 'lucide-react';
 
 export const Workflow: React.FC = () => {
@@ -33,12 +30,12 @@ export const Workflow: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28 relative">
+    <section className="section-cv py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-teal/10 text-brand-teal text-xs font-mono mb-3">
-            <span>// METHODOLOGY</span>
+            <span>{'// METHODOLOGY'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-brand-text mb-4">
             How I Work: <span className="text-brand-teal">4-Step Execution Pipeline</span>
@@ -50,16 +47,12 @@ export const Workflow: React.FC = () => {
 
         {/* 4 Steps Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, idx) => {
+          {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <motion.div
+              <div
                 key={step.num}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="p-6 rounded-2xl bg-brand-surface border border-brand-border relative hover:border-brand-teal/40 transition-all group"
+                className="p-6 rounded-2xl bg-brand-surface border border-brand-border relative hover:border-brand-teal/40 transition-colors group"
               >
                 {/* Step Number Badge */}
                 <div className="flex items-center justify-between mb-4">
@@ -73,7 +66,7 @@ export const Workflow: React.FC = () => {
 
                 <h3 className="text-lg font-heading font-bold text-brand-text mb-2">{step.title}</h3>
                 <p className="text-xs text-brand-muted leading-relaxed">{step.desc}</p>
-              </motion.div>
+              </div>
             );
           })}
         </div>

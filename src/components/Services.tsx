@@ -1,7 +1,4 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { profileData } from '@/data/profile';
 import { Cpu, Database, Globe, Palette, ArrowRight, MessageSquare } from 'lucide-react';
 
@@ -40,7 +37,7 @@ export const Services: React.FC = () => {
         'Next.js 14 App Router & React Storefronts',
         'Python FastAPI & Node.js REST Backends',
         'Shopify Headless Integration & Payment Webhooks',
-        'Tailwind CSS & Framer Motion Visual Design',
+        'Tailwind CSS & Responsive UI Architecture',
       ],
     },
     {
@@ -58,12 +55,12 @@ export const Services: React.FC = () => {
   ];
 
   return (
-    <section id="services" className="py-14 sm:py-20 md:py-28 bg-brand-surface/30 border-y border-brand-border/40 relative">
+    <section id="services" className="section-cv py-14 sm:py-20 md:py-28 bg-brand-surface/30 border-y border-brand-border/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-teal/10 text-brand-teal text-xs font-mono mb-3">
-            <span>// SERVICES & CONSULTING</span>
+            <span>{'// SERVICES & CONSULTING'}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-brand-text mb-3 leading-tight">
             How I Help Businesses <span className="text-brand-teal">Run Smarter</span>
@@ -75,24 +72,20 @@ export const Services: React.FC = () => {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {servicesList.map((service, idx) => {
+          {servicesList.map((service) => {
             const Icon = service.icon;
             const waMsg = `Hi Callistus, I'd like to discuss a project regarding: ${service.title}`;
             const waUrl = `https://wa.me/${profileData.phoneRaw}?text=${encodeURIComponent(waMsg)}`;
 
             return (
-              <motion.div
+              <div
                 key={service.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="p-5 sm:p-8 rounded-2xl bg-brand-surface border border-brand-border hover:border-brand-teal/50 transition-all group flex flex-col justify-between shadow-xl"
+                className="p-5 sm:p-8 rounded-2xl bg-brand-surface border border-brand-border hover:border-brand-teal/50 transition-colors group flex flex-col justify-between shadow-xl"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <div
-                      className="p-2.5 sm:p-3 rounded-xl bg-brand-bg text-brand-teal group-hover:scale-110 transition-transform shadow-inner flex-shrink-0"
+                      className="p-2.5 sm:p-3 rounded-xl bg-brand-bg text-brand-teal group-hover:scale-105 transition-transform shadow-inner flex-shrink-0"
                       style={{ color: service.accentColor }}
                     >
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -118,12 +111,12 @@ export const Services: React.FC = () => {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-teal hover:text-brand-teal text-xs font-semibold text-brand-text transition-all active:scale-[0.98] group-hover:bg-brand-teal group-hover:text-brand-bg group-hover:border-brand-teal"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-teal hover:text-brand-teal text-xs font-semibold text-brand-text transition-colors active:scale-[0.98] group-hover:bg-brand-teal group-hover:text-brand-bg group-hover:border-brand-teal"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Discuss {service.title.split(' ')[0]} Project</span>
                 </a>
-              </motion.div>
+              </div>
             );
           })}
         </div>
